@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MexGrid App Studio | #05 Tap-to-Earn Mining Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.25), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 96%, rgba(245, 158, 11, 0.16), transparent 50%),
+        #030712;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .pulse-dot { animation: pulseDot 1.4s infinite; }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    .tap-core-btn:active {
+      transform: scale(0.94);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- Mobile-First Company Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-xl border-b border-purple-500/35 px-3.5 py-2.5 shadow-xl">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-2xl bg-gradient-to-br from-purple-600 via-cyan-500 to-amber-500 flex items-center justify-center text-white font-black text-base sm:text-lg shadow-lg shadow-purple-500/30">
+          <i class="fas fa-hammer"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-black tracking-wide text-white truncate">
+            MEXGRID APP STUDIO
+          </div>
+          <div class="text-[11px] font-bold text-cyan-300 truncate">
+            #05 Tap-to-Earn Mining Game
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-purple-500/20 text-purple-200 border border-purple-400/40">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 pulse-dot"></span> RIG ONLINE
+        </span>
+        <button type="button" onclick="openOfferInbox()" class="px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow hover:opacity-95 transition cursor-pointer">
+          <i class="fas fa-tags mr-1"></i> Offer
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right Side Quick Dock -->
+  <aside class="hidden sm:flex fixed right-3 top-1/2 -translate-y-1/2 z-40 flex-col gap-2 bg-slate-900/95 border border-purple-500/35 p-2 rounded-2xl shadow-2xl">
+    <button type="button" onclick="switchTab('tabMine')" title="Tap Mining Arena" class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-hammer"></i>
+    </button>
+    <button type="button" onclick="switchTab('tabWallet')" title="Wallet (Deposit/Withdraw)" class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-wallet"></i>
+    </button>
+    <button type="button" onclick="switchTab('tabUpgrades')" title="Mining Upgrades" class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-600 to-blue-600 text-white text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-microchip"></i>
+    </button>
+    <button type="button" onclick="openOfferInbox()" title="Offer & Plans" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-tags"></i>
+    </button>
+  </aside>
+
+  <main class="max-w-6xl mx-auto px-3.5 sm:px-4 pt-4">
+
+    <!-- ==================== TAB 1: TAP-TO-EARN MINING ARENA ==================== -->
+    <section id="tabMine" class="space-y-4">
+
+      <!-- Gaming Hero Banner -->
+      <div class="rounded-3xl bg-gradient-to-br from-purple-600/25 via-fuchsia-700/20 to-cyan-600/20 border border-purple-400/45 p-4 sm:p-6 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <span class="inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">
+              MexGrid App Studio • Category #05 Demo
+            </span>
+            <h1 class="text-xl sm:text-3xl font-black text-white mt-1 leading-tight">
+              Tap to Mine Hash Coins, Boost Rigs & Refill Energy
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-2xl leading-relaxed">
+              An interactive tap-to-earn mining game with tactile tap core, energy bar mechanics, power/energy upgrades, auto-refill energy, and deposit/withdraw wallet controls.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="refillFullEnergy()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-battery-full mr-1"></i> Full Energy Refill
+            </button>
+            <button type="button" onclick="switchTab('tabWallet')" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-wallet mr-1"></i> Wallet
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-3.5 rounded-2xl bg-slate-950/75 border border-purple-400/25 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+          <span class="text-slate-200 font-semibold">
+            <i class="fas fa-shield-halved text-emerald-400 mr-1"></i>
+            <strong class="text-white">100% Genuine System</strong> • 50% Now & 50% After Delivery
+          </span>
+          <span class="text-amber-300 font-bold">
+            <i class="fas fa-award mr-1"></i> 3-Year Free Support on Delivered Features (New features/add-ons extra)
+          </span>
+        </div>
+      </div>
+
+      <!-- 4 Colorful Mining KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-2xl bg-gradient-to-br from-purple-600/25 to-slate-900 border border-purple-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-purple-300">MINED COINS</span>
+            <i class="fas fa-gem text-purple-400"></i>
+          </div>
+          <div id="kpiMinedCoins" class="text-lg sm:text-2xl font-black text-white mt-1">1,450</div>
+          <div class="text-[10px] text-purple-200 mt-0.5">Tap to mine more</div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-cyan-600/25 to-slate-900 border border-cyan-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-cyan-300">TAP POWER</span>
+            <i class="fas fa-bolt text-cyan-400"></i>
+          </div>
+          <div id="kpiTapPower" class="text-lg sm:text-2xl font-black text-white mt-1">+15 / Tap</div>
+          <div class="text-[10px] text-cyan-200 mt-0.5">Upgradeable mining power</div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-600/25 to-slate-900 border border-emerald-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-emerald-300">WALLET (USDT)</span>
+            <i class="fas fa-wallet text-emerald-400"></i>
+          </div>
+          <div id="kpiGameWallet" class="text-lg sm:text-2xl font-black text-white mt-1">$95.00</div>
+          <div class="text-[10px] text-emerald-200 mt-0.5">Deposit & withdraw ready</div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-amber-500/25 to-slate-900 border border-amber-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-amber-300">RIG LEVEL</span>
+            <i class="fas fa-server text-amber-400"></i>
+          </div>
+          <div id="kpiRigLvl" class="text-lg sm:text-2xl font-black text-white mt-1">LV. 3</div>
+          <div class="text-[10px] text-amber-200 mt-0.5">Auto-energy recharges</div>
+        </div>
+      </div>
+
+      <!-- Interactive Tap Mining Core + Rig Upgrades & Activity -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <!-- Centerpiece Tap Mining Core -->
+        <div class="lg:col-span-6 rounded-3xl bg-gradient-to-br from-slate-900 via-purple-950/35 to-slate-900 border border-purple-500/40 p-5 flex flex-col items-center justify-between text-center space-y-4 shadow-xl">
+          <div class="w-full flex items-center justify-between text-xs">
+            <span class="px-2.5 py-1 rounded-full font-extrabold bg-purple-500/20 text-purple-200 border border-purple-400/40">
+              TAP MINING CORE
+            </span>
+            <span id="tapPopupBadge" class="font-black text-emerald-300">Ready to Tap!</span>
+          </div>
+
+          <!-- Tactile Glowing Tap Button -->
+          <button type="button" onclick="handleTapMine()" class="tap-core-btn w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-purple-600 via-fuchsia-600 to-cyan-500 p-1.5 shadow-2xl shadow-purple-500/35 cursor-pointer transition">
+            <div class="w-full h-full rounded-full bg-slate-950/90 border border-white/15 flex flex-col items-center justify-center gap-1.5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center text-2xl shadow-lg">
+                <i class="fas fa-hammer"></i>
+              </div>
+              <div class="text-sm font-black text-white tracking-wide">TAP TO MINE</div>
+              <div id="tapBtnSub" class="text-xs font-extrabold text-cyan-300">+15 Coins • -5 Energy</div>
+            </div>
+          </button>
+
+          <!-- Energy Bar -->
+          <div class="w-full space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-cyan-300"><i class="fas fa-battery-half mr-1"></i> Mining Energy</span>
+              <span id="energyText" class="text-white">500 / 500</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-950 border border-cyan-500/30 overflow-hidden">
+              <div id="energyBarFill" class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 transition-all duration-200" style="width: 100%;"></div>
+            </div>
+            <div class="text-[11px] text-slate-400">Energy automatically regenerates +2 every 2 seconds.</div>
+          </div>
+        </div>
+
+        <!-- Quick Rig Upgrades & Live Mining Feed -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-cyan-950/25 to-slate-900 border border-cyan-500/35 p-4 sm:p-5 space-y-3">
+            <h2 class="text-sm sm:text-base font-black text-white">
+              <i class="fas fa-arrow-up-right-dots text-cyan-400 mr-2"></i>Instant Rig Boost Upgrades
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-slate-950/85 border border-purple-400/35 p-3.5 flex flex-col justify-between gap-2">
+                <div>
+                  <div class="text-xs font-black text-purple-300">Hammer Power +5</div>
+                  <p class="text-[11px] text-slate-300 mt-0.5">Increases coins earned per tap.</p>
+                </div>
+                <button type="button" onclick="buyTapPowerUpgrade()" class="w-full py-2 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white hover:opacity-95 transition cursor-pointer">
+                  Upgrade (250 Coins)
+                </button>
+              </div>
+
+              <div class="rounded-2xl bg-slate-950/85 border border-cyan-400/35 p-3.5 flex flex-col justify-between gap-2">
+                <div>
+                  <div class="text-xs font-black text-cyan-300">Battery Tank +100</div>
+                  <p class="text-[11px] text-slate-300 mt-0.5">Expands maximum mining energy cap.</p>
+                </div>
+                <button type="button" onclick="buyEnergyTankUpgrade()" class="w-full py-2 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-600 to-blue-600 text-white hover:opacity-95 transition cursor-pointer">
+                  Upgrade (200 Coins)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-amber-950/20 to-slate-900 border border-amber-500/35 p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm sm:text-base font-black text-white">
+                <i class="fas fa-bolt text-amber-400 mr-2"></i>Live Mining & Wallet Feed
+              </h3>
+              <span class="text-[10px] font-extrabold text-amber-300">LIVE</span>
+            </div>
+            <div id="miningFeedList" class="space-y-2 text-xs">
+              <div class="rounded-xl bg-slate-950/85 border border-purple-500/30 px-3 py-2.5 flex items-center justify-between gap-2">
+                <span class="text-slate-200">Tap core initialized • Energy auto-recharge active</span>
+                <span class="font-extrabold text-cyan-400 shrink-0">ONLINE</span>
+              </div>
+              <div class="rounded-xl bg-slate-950/85 border border-emerald-500/30 px-3 py-2.5 flex items-center justify-between gap-2">
+                <span class="text-slate-200">Demo USDT wallet synced for deposit & withdraw</span>
+                <span class="font-extrabold text-emerald-400 shrink-0">READY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- English Description Box at the Bottom of Main Page -->
+      <div id="mineDescBox" class="rounded-3xl bg-gradient-to-br from-slate-900 via-purple-950/30 to-slate-900 border border-purple-400/45 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-black text-white">
+            <i class="fas fa-circle-info text-cyan-400 mr-2"></i>#05 Tap-to-Earn Mining Game — Description Box
+          </h2>
+          <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
+            20% OFF Today • 50% Now / 50% After Delivery
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-gradient-to-br from-purple-600/20 to-slate-950 border border-purple-400/35 p-3.5">
+            <h3 class="text-xs font-black text-purple-300 uppercase">What Type of App Is This?</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              A Tap-to-Earn Mining Game featuring interactive tap mining, energy bar mechanics, rig upgrades, and a full deposit/withdraw wallet.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-cyan-600/20 to-slate-950 border border-cyan-400/35 p-3.5">
+            <h3 class="text-xs font-black text-cyan-300 uppercase">What Is It Useful For?</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              Keeps players engaged with tactile tap rewards, energy refills, upgrade progression, and transparent balance tracking.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-600/20 to-slate-950 border border-emerald-400/35 p-3.5">
+            <h3 class="text-xs font-black text-emerald-300 uppercase">Where Can You Use It?</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              Great for Telegram mini-style tap games, mining reward apps, community gaming hubs, and mobile/web launches.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-amber-600/20 to-slate-950 border border-amber-400/35 p-3.5">
+            <h3 class="text-xs font-black text-amber-300 uppercase">3-Year Support & Add-Ons</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              Any bug or issue in delivered features is fixed free for 3 years; brand-new features or extra add-ons are charged separately.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: WALLET (DEPOSIT & WITHDRAW) ==================== -->
+    <section id="tabWallet" class="hidden space-y-4">
+      <div class="rounded-3xl bg-slate-900/95 border border-emerald-500/35 p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-white">
+              <i class="fas fa-wallet text-emerald-400 mr-2"></i>Mining Wallet — Deposit & Withdraw
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">Deposit demo USDT or withdraw rewards in a clean simulated wallet.</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-emerald-500/20 border border-emerald-400/45 text-right">
+            <div class="text-[10px] font-extrabold uppercase text-emerald-200">USDT Balance</div>
+            <div id="walletTabUsdt" class="text-lg sm:text-xl font-black text-emerald-300">$95.00</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Deposit -->
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-600/20 via-teal-950/40 to-slate-950 border border-emerald-400/45 p-4 space-y-3">
+            <h3 class="text-base font-black text-emerald-300"><i class="fas fa-arrow-down mr-1.5"></i>Deposit USDT</h3>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Payment Channel</label>
+              <select id="mDepChan" class="w-full mt-1 rounded-xl bg-slate-950 border border-emerald-500/40 px-3 py-2.5 text-xs text-white">
+                <option value="USDT (TRC20 / BEP20)">USDT (TRC20 / BEP20)</option>
+                <option value="UPI / INR Instant">UPI / INR Instant</option>
+                <option value="BNB / TRX Wallet">BNB / TRX Wallet</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Deposit Amount ($)</label>
+              <input type="number" id="mDepAmt" placeholder="e.g. 50" class="w-full mt-1 rounded-xl bg-slate-950 border border-emerald-500/40 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <button type="button" onclick="doMineDeposit()" class="w-full py-3 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-plus-circle mr-1"></i> Deposit Now
+            </button>
+          </div>
+
+          <!-- Withdraw -->
+          <div class="rounded-2xl bg-gradient-to-br from-amber-600/20 via-orange-950/40 to-slate-950 border border-amber-400/45 p-4 space-y-3">
+            <h3 class="text-base font-black text-amber-300"><i class="fas fa-arrow-up mr-1.5"></i>Withdraw USDT</h3>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Payout Channel</label>
+              <select id="mWdChan" class="w-full mt-1 rounded-xl bg-slate-950 border border-amber-500/40 px-3 py-2.5 text-xs text-white">
+                <option value="USDT (TRC20 / BEP20)">USDT (TRC20 / BEP20)</option>
+                <option value="UPI / INR Instant">UPI / INR Instant</option>
+                <option value="BNB / TRX Wallet">BNB / TRX Wallet</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Withdraw Amount ($)</label>
+              <input type="number" id="mWdAmt" placeholder="e.g. 20" class="w-full mt-1 rounded-xl bg-slate-950 border border-amber-500/40 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <button type="button" onclick="doMineWithdraw()" class="w-full py-3 rounded-xl text-xs font-black bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-paper-plane mr-1"></i> Withdraw Now
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Wallet Deposit & Withdrawal Ledger</h3>
+          <div id="mineWalletLedger" class="space-y-2 text-xs">
+            <div class="rounded-xl bg-slate-950/85 border border-emerald-500/30 px-3.5 py-2.5 flex items-center justify-between">
+              <span class="text-slate-200"><strong class="text-emerald-300">[DEPOSIT]</strong> Opening Demo Mining Balance</span>
+              <span class="font-extrabold text-emerald-400">+$95.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MINING UPGRADES ==================== -->
+    <section id="tabUpgrades" class="hidden space-y-4">
+      <div class="rounded-3xl bg-slate-900/95 border border-cyan-500/35 p-4 sm:p-6 space-y-4">
+        <h2 class="text-lg sm:text-xl font-black text-white">Mining Rig Progression & Add-Ons</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="rounded-2xl bg-gradient-to-br from-purple-600/20 to-slate-950 border border-purple-400/40 p-4">
+            <h3 class="text-sm font-black text-purple-300">Tap Multiplier</h3>
+            <p class="text-xs text-slate-300 mt-1">Boosts mined coins per tap as players upgrade their rig.</p>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-cyan-600/20 to-slate-950 border border-cyan-400/40 p-4">
+            <h3 class="text-sm font-black text-cyan-300">Energy Capacity & Recharge</h3>
+            <p class="text-xs text-slate-300 mt-1">Larger energy tank plus automatic periodic energy recovery.</p>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-amber-600/20 to-slate-950 border border-amber-400/40 p-4">
+            <h3 class="text-sm font-black text-amber-300">Custom Add-Ons</h3>
+            <p class="text-xs text-slate-300 mt-1">Delivered features include 3-year free support; new features/add-ons are charged separately.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Styled App Footer Card (Named After #05 Tap-to-Earn Mining Game) -->
+    <footer class="mt-6 rounded-3xl bg-gradient-to-b from-slate-900/95 to-slate-950 border border-purple-500/30 px-5 py-6 text-center shadow-xl">
+      <div class="text-lg font-black text-white tracking-tight">#05 Tap-to-Earn Mining Game</div>
+      <div class="text-xs text-slate-400 mt-1">MexGrid App Studio • Tap Core, Energy & Wallet Demo</div>
+      <div class="flex flex-wrap items-center justify-center gap-5 mt-4 text-xs font-bold text-slate-300">
+        <button type="button" onclick="switchTab('tabMine')" class="hover:text-purple-300 transition cursor-pointer">Mine</button>
+        <button type="button" onclick="switchTab('tabWallet')" class="hover:text-emerald-300 transition cursor-pointer">Wallet</button>
+        <button type="button" onclick="openOfferInbox()" class="hover:text-amber-300 transition cursor-pointer">Offer</button>
+        <button type="button" onclick="scrollToMineAbout()" class="hover:text-cyan-300 transition cursor-pointer">About</button>
+      </div>
+      <div class="text-[11px] text-slate-500 mt-4">© 2026 MexGrid App Studio. All Rights Reserved.</div>
+    </footer>
+  </main>
+
+  <!-- ==================== OFFER INBOX POPUP MODAL (Order Now & Pay Now Inside) ==================== -->
+  <div id="offerModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3 overflow-y-auto">
+    <div class="w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-slate-950 border border-purple-500/50 p-5 sm:p-6 relative shadow-2xl">
+      <button type="button" onclick="closeOfferInbox()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center cursor-pointer">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="pr-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
+          20% OFF TODAY • INR (₹) & CRYPTO (USDT) • 3-YEAR FREE SUPPORT
+        </span>
+        <h2 class="text-xl sm:text-2xl font-black text-white mt-2">#05 Tap-to-Earn Mining Game — Plans & Offer</h2>
+        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+          <strong class="text-white">Payment Rule:</strong> Pay 50% now and 50% after delivery.
+          <strong class="text-white">3-Year Support Rule:</strong> Any bug or issue in delivered features is fixed free for 3 years; brand-new features or extra add-ons requested later are charged separately.
+        </p>
+      </div>
+
+      <!-- Currency Toggle -->
+      <div class="flex flex-wrap items-center gap-2 mt-4">
+        <span class="text-xs font-bold text-slate-400 mr-1">Checkout Currency:</span>
+        <button type="button" id="currBtnINR" onclick="changeCurrency('INR')" class="px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-cyan-600 text-white cursor-pointer">
+          Pay in INR (₹)
+        </button>
+        <button type="button" id="currBtnCRYPTO" onclick="changeCurrency('CRYPTO')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer">
+          Pay in Crypto (USDT)
+        </button>
+      </div>
+
+      <!-- 3 Distinct Tiers for #05 -->
+      <div id="offerTiersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4"></div>
+
+      <!-- Summary + Order Now & Pay Now -->
+      <div class="mt-5 rounded-2xl bg-gradient-to-r from-slate-900 via-purple-950/35 to-slate-900 border border-purple-500/40 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div id="selectedOfferSummary" class="text-xs sm:text-sm font-black text-cyan-300"></div>
+          <div class="text-[11px] text-slate-300 mt-0.5">100% Genuine • 50% Now / 50% After Delivery • 3-Year Free Support on Delivered Features</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="orderSelectedOffer()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md hover:opacity-95 transition cursor-pointer">
+            <i class="fab fa-whatsapp mr-1"></i> Order Now
+          </button>
+          <button type="button" onclick="paySelectedOffer()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-cyan-600 text-white shadow-md hover:opacity-95 transition cursor-pointer">
+            <i class="fas fa-qrcode mr-1"></i> Pay Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fallback Pay Modal -->
+  <div id="fallbackPayModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3">
+    <div class="w-full max-w-md rounded-3xl bg-slate-950 border border-purple-500/50 p-5 relative shadow-2xl">
+      <button type="button" onclick="closeFallbackPay()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-white flex items-center justify-center cursor-pointer">
+        <i class="fas fa-times"></i>
+      </button>
+      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
+        PAY GATEWAY HANDOFF
+      </span>
+      <h3 class="text-lg font-black text-white mt-2">Proceed to Pay</h3>
+      <p id="fallbackPayMessage" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <button type="button" onclick="orderSelectedOffer()" class="px-4 py-2 rounded-xl text-xs font-black bg-emerald-600 text-white cursor-pointer">
+          <i class="fab fa-whatsapp mr-1"></i> Confirm via WhatsApp
+        </button>
+        <button type="button" onclick="closeFallbackPay()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar (Demo Sections + Offer Only, NO Order/Pay here) -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-purple-500/35 px-2.5 py-2">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 gap-1.5">
+      <button type="button" id="nav_tabMine" onclick="switchTab('tabMine')" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-gradient-to-r from-purple-600 to-cyan-600 text-white cursor-pointer">
+        <i class="fas fa-hammer"></i><span>Mine</span>
+      </button>
+      <button type="button" id="nav_tabWallet" onclick="switchTab('tabWallet')" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer">
+        <i class="fas fa-wallet"></i><span>Wallet</span>
+      </button>
+      <button type="button" id="nav_tabUpgrades" onclick="switchTab('tabUpgrades')" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer">
+        <i class="fas fa-microchip"></i><span>Boosts</span>
+      </button>
+      <button type="button" onclick="scrollToMineAbout()" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer">
+        <i class="fas fa-info-circle"></i><span>About</span>
+      </button>
+      <button type="button" onclick="openOfferInbox()" class="py-2 px-1 rounded-xl text-[11px] font-black flex flex-col items-center gap-0.5 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 cursor-pointer">
+        <i class="fas fa-tags"></i><span>Offer</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const COMPANY_NAME = "MexGrid App Studio";
+    const APP_TITLE = "#05 Tap-to-Earn Mining Game";
+    const FALLBACK_WA = "919876543210";
+
+    // Distinct Pricing for #05 Tap-to-Earn Mining Game (20% OFF applied)
+    const TAP_PLANS = [
+      {
+        id: "basic",
+        name: "Basic",
+        badge: "TAP STARTER",
+        gradient: "from-purple-600/25 via-indigo-950/60 to-slate-900 border-purple-400/50",
+        desc: "Interactive tap button, energy bar & clean mobile mining UI.",
+        inrReg: 6000, inrOff: 4800,
+        usdtReg: 80, usdtOff: 64
+      },
+      {
+        id: "middle",
+        name: "Middle",
+        badge: "MINING & BOOST PRO",
+        gradient: "from-cyan-600/30 via-blue-950/65 to-slate-900 border-cyan-400/60",
+        desc: "Tap core, auto-energy regen, rig upgrades, feed & deposit/withdraw wallet.",
+        inrReg: 12500, inrOff: 10000,
+        usdtReg: 170, usdtOff: 136
+      },
+      {
+        id: "full",
+        name: "Full",
+        badge: "COMPLETE TAP-GAME HUB",
+        gradient: "from-amber-500/25 via-orange-950/60 to-slate-900 border-amber-400/55",
+        desc: "Full tap-to-earn game experience, rig progression, wallet ledger & order workflow.",
+        inrReg: 20000, inrOff: 16000,
+        usdtReg: 270, usdtOff: 216
+      }
+    ];
+
+    let activeCurrency = "INR";
+    let activePlanId = "middle";
+
+    let minedCoins = 1450;
+    let tapPower = 15;
+    const energyCostPerTap = 5;
+    let energy = 500;
+    let maxEnergy = 500;
+    let rigLevel = 3;
+    let walletUsdt = 95.00;
+
+    function formatCurrency(val, mode) {
+      return mode === "INR"
+        ? `₹${Number(val).toLocaleString("en-IN")}`
+        : `${Number(val).toLocaleString("en-US")} USDT`;
+    }
+
+    function getActivePlan() {
+      return TAP_PLANS.find(p => p.id === activePlanId) || TAP_PLANS[1];
+    }
+
+    function changeCurrency(mode) {
+      activeCurrency = mode;
+      const isINR = mode === "INR";
+      document.getElementById("currBtnINR").className = isINR
+        ? "px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-cyan-600 text-white cursor-pointer"
+        : "px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer";
+      document.getElementById("currBtnCRYPTO").className = !isINR
+        ? "px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-cyan-600 text-white cursor-pointer"
+        : "px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer";
+      renderOfferPlans();
+    }
+
+    function choosePlan(id) {
+      activePlanId = id;
+      renderOfferPlans();
+    }
+
+    function renderOfferPlans() {
+      const container = document.getElementById("offerTiersGrid");
+      const plan = getActivePlan();
+      const totalOffer = activeCurrency === "INR" ? plan.inrOff : plan.usdtOff;
+      const halfAmt = totalOffer / 2;
+
+      container.innerHTML = TAP_PLANS.map(item => {
+        const selected = item.id === activePlanId;
+        const inrHalf = item.inrOff / 2;
+        const usdtHalf = item.usdtOff / 2;
+
+        return `
+          <div onclick="choosePlan('${item.id}')" class="rounded-2xl p-4 bg-gradient-to-br ${item.gradient} border transition cursor-pointer flex flex-col justify-between gap-3 ${selected ? "ring-2 ring-white/80 scale-[1.01]" : "opacity-95 hover:opacity-100"}">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-base font-black text-white">${item.name}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50">20% OFF</span>
+              </div>
+              <div class="text-[10px] font-extrabold text-amber-300 mt-0.5">${item.badge}</div>
+              <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">${item.desc}</p>
+
+              <div class="mt-3 rounded-xl bg-slate-950/80 border border-white/10 p-3 space-y-2">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-cyan-300">INR Rate</div>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xs line-through text-slate-400">₹${item.inrReg.toLocaleString("en-IN")}</span>
+                    <span class="text-lg font-black text-emerald-300">₹${item.inrOff.toLocaleString("en-IN")}</span>
+                  </div>
+                  <div class="text-[10px] text-slate-300">50% Now: ₹${inrHalf.toLocaleString("en-IN")} • After Delivery: ₹${inrHalf.toLocaleString("en-IN")}</div>
+                </div>
+
+                <div class="border-t border-slate-800 pt-2">
+                  <div class="text-[10px] font-bold uppercase text-amber-300">Crypto Rate</div>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xs line-through text-slate-400">${item.usdtReg} USDT</span>
+                    <span class="text-lg font-black text-amber-300">${item.usdtOff} USDT</span>
+                  </div>
+                  <div class="text-[10px] text-slate-300">50% Now: ${usdtHalf} USDT • After Delivery: ${usdtHalf} USDT</div>
+                </div>
+              </div>
+
+              <div class="text-[11px] text-cyan-200 mt-2">
+                3-Year Free Support on Delivered Features (New features/add-ons extra)
+              </div>
+            </div>
+
+            <button type="button" onclick="event.stopPropagation(); choosePlan('${item.id}'); orderSelectedOffer();" class="w-full py-2.5 rounded-xl text-xs font-black transition cursor-pointer ${selected ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg" : "bg-slate-950/90 hover:bg-slate-900 text-white border border-white/15"}">
+              Order Now (${item.name})
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("selectedOfferSummary").innerText =
+        `${plan.name} Selected — ${formatCurrency(totalOffer, activeCurrency)} (20% OFF | 50% Now: ${formatCurrency(halfAmt, activeCurrency)} • 50% After Delivery: ${formatCurrency(halfAmt, activeCurrency)})`;
+    }
+
+    function openOfferInbox() {
+      renderOfferPlans();
+      document.getElementById("offerModal").classList.remove("hidden");
+    }
+
+    function closeOfferInbox() {
+      document.getElementById("offerModal").classList.add("hidden");
+    }
+
+    function openFallbackPay(msg) {
+      document.getElementById("fallbackPayMessage").innerText = msg;
+      document.getElementById("fallbackPayModal").classList.remove("hidden");
+    }
+
+    function closeFallbackPay() {
+      document.getElementById("fallbackPayModal").classList.add("hidden");
+    }
+
+    function getParentWa() {
+      try {
+        if (window.parent && window.parent.globalSettings && window.parent.globalSettings.wa) {
+          return String(window.parent.globalSettings.wa).replace(/[^0-9]/g, "") || FALLBACK_WA;
+        }
+      } catch (_) {}
+      return FALLBACK_WA;
+    }
+
+    function orderSelectedOffer() {
+      const plan = getActivePlan();
+      const totalOffer = activeCurrency === "INR" ? plan.inrOff : plan.usdtOff;
+      const halfAmt = totalOffer / 2;
+      const wa = getParentWa();
+
+      const text =
+        `🚀 *NEW ORDER — ${COMPANY_NAME.toUpperCase()}*\n\n` +
+        `📱 *App:* ${APP_TITLE}\n` +
+        `📦 *Plan:* ${plan.name} (20% OFF)\n` +
+        `💱 *Currency:* ${activeCurrency === "INR" ? "INR (₹)" : "Crypto (USDT)"}\n` +
+        `💰 *Offer Price:* ${formatCurrency(totalOffer, activeCurrency)}\n` +
+        `💳 *Split:* 50% Now (${formatCurrency(halfAmt, activeCurrency)}) + 50% After Delivery (${formatCurrency(halfAmt, activeCurrency)})\n` +
+        `🛡️ *Support:* 3-Year Free Support on Delivered Features (New features/add-ons charged separately)`;
+
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: "ORDER_DEMO_PLAN",
+            company: COMPANY_NAME,
+            app: APP_TITLE,
+            plan: plan.name,
+            currency: activeCurrency,
+            amount: totalOffer
+          }, "*");
+        }
+      } catch (_) {}
+
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function paySelectedOffer() {
+      const plan = getActivePlan();
+      const totalOffer = activeCurrency === "INR" ? plan.inrOff : plan.usdtOff;
+      const halfNow = totalOffer / 2;
+      const label = `${APP_TITLE} — ${plan.name} (${formatCurrency(halfNow, activeCurrency)} 50% Advance of ${formatCurrency(totalOffer, activeCurrency)})`;
+      let handedOff = false;
+
+      try {
+        const frames = [window.parent, window.top].filter(Boolean);
+        for (const frame of frames) {
+          if (typeof frame.openPayModal === "function") {
+            frame.openPayModal(label, halfNow, activeCurrency);
+            handedOff = true;
+            break;
+          }
+          if (typeof frame.openPay === "function") {
+            frame.openPay(label, halfNow, activeCurrency);
+            handedOff = true;
+            break;
+          }
+          if (frame !== window) {
+            frame.postMessage({
+              type: "OPEN_PAY",
+              company: COMPANY_NAME,
+              app: APP_TITLE,
+              plan: plan.name,
+              label: label,
+              amount: halfNow,
+              totalAmount: totalOffer,
+              currency: activeCurrency
+            }, "*");
+          }
+        }
+      } catch (_) {}
+
+      if (!handedOff) {
+        openFallbackPay(
+          `Selected: ${APP_TITLE} (${plan.name} Plan) • 50% Advance Due Now: ${formatCurrency(halfNow, activeCurrency)} (Total Offer: ${formatCurrency(totalOffer, activeCurrency)}). Your parent portal has been signaled via postMessage if hosted inside ${COMPANY_NAME}; you can also confirm via WhatsApp.`
+        );
+      }
+    }
+
+    function syncMiningUI() {
+      document.getElementById("kpiMinedCoins").innerText = minedCoins.toLocaleString("en-US");
+      document.getElementById("kpiTapPower").innerText = `+${tapPower} / Tap`;
+      document.getElementById("kpiGameWallet").innerText = "$" + walletUsdt.toFixed(2);
+      document.getElementById("walletTabUsdt").innerText = "$" + walletUsdt.toFixed(2);
+      document.getElementById("kpiRigLvl").innerText = `LV. ${rigLevel}`;
+      document.getElementById("tapBtnSub").innerText = `+${tapPower} Coins • -${energyCostPerTap} Energy`;
+
+      document.getElementById("energyText").innerText = `${energy} / ${maxEnergy}`;
+      const pct = Math.max(0, Math.min(100, Math.round((energy / maxEnergy) * 100)));
+      document.getElementById("energyBarFill").style.width = `${pct}%`;
+    }
+
+    function addMineFeed(msg, tag, green = true) {
+      const box = document.getElementById("miningFeedList");
+      const row = document.createElement("div");
+      row.className = `rounded-xl bg-slate-950/85 border ${green ? "border-emerald-500/35" : "border-amber-500/35"} px-3 py-2.5 flex items-center justify-between gap-2`;
+      row.innerHTML = `<span class="text-slate-200">${msg}</span><span class="font-extrabold ${green ? "text-emerald-400" : "text-amber-400"} shrink-0">${tag}</span>`;
+      box.prepend(row);
+    }
+
+    function addMineLedger(tag, detail, amtStr, isPos = true) {
+      const box = document.getElementById("mineWalletLedger");
+      const row = document.createElement("div");
+      row.className = `rounded-xl bg-slate-950/85 border ${isPos ? "border-emerald-500/35" : "border-amber-500/35"} px-3.5 py-2.5 flex items-center justify-between gap-2`;
+      row.innerHTML = `
+        <span class="text-slate-200"><strong class="${isPos ? "text-emerald-300" : "text-amber-300"}">[${tag}]</strong> ${detail}</span>
+        <span class="font-extrabold ${isPos ? "text-emerald-400" : "text-amber-400"} shrink-0">${amtStr}</span>
+      `;
+      box.prepend(row);
+    }
+
+    function handleTapMine() {
+      if (energy < energyCostPerTap) {
+        document.getElementById("tapPopupBadge").innerText = "Low Energy! Refill Now";
+        return;
+      }
+      energy -= energyCostPerTap;
+      minedCoins += tapPower;
+      document.getElementById("tapPopupBadge").innerText = `+${tapPower} Mined!`;
+      syncMiningUI();
+    }
+
+    function refillFullEnergy() {
+      energy = maxEnergy;
+      document.getElementById("tapPopupBadge").innerText = "Energy 100% Full!";
+      syncMiningUI();
+      addMineFeed(`Energy tank refilled to ${maxEnergy}/${maxEnergy}`, "REFILLED", true);
+    }
+
+    function buyTapPowerUpgrade() {
+      const cost = 250;
+      if (minedCoins < cost) {
+        alert("Need at least 250 Mined Coins to upgrade Tap Power.");
+        return;
+      }
+      minedCoins -= cost;
+      tapPower += 5;
+      rigLevel += 1;
+      syncMiningUI();
+      addMineFeed(`Upgraded Tap Power to +${tapPower}/tap (Rig LV.${rigLevel})`, "UPGRADED", true);
+    }
+
+    function buyEnergyTankUpgrade() {
+      const cost = 200;
+      if (minedCoins < cost) {
+        alert("Need at least 200 Mined Coins to upgrade Battery Tank.");
+        return;
+      }
+      minedCoins -= cost;
+      maxEnergy += 100;
+      energy = Math.min(maxEnergy, energy + 100);
+      rigLevel += 1;
+      syncMiningUI();
+      addMineFeed(`Upgraded Energy Tank to ${maxEnergy} max energy`, "TANK +100", true);
+    }
+
+    function doMineDeposit() {
+      const amt = Number(document.getElementById("mDepAmt").value);
+      const chan = document.getElementById("mDepChan").value;
+      if (!amt || amt <= 0) {
+        alert("Enter a valid deposit amount.");
+        return;
+      }
+      walletUsdt += amt;
+      document.getElementById("mDepAmt").value = "";
+      syncMiningUI();
+      addMineLedger("DEPOSIT", `Added via ${chan}`, `+$${amt.toFixed(2)}`, true);
+      addMineFeed(`Deposited +$${amt.toFixed(2)} (${chan})`, "DEPOSIT", true);
+    }
+
+    function doMineWithdraw() {
+      const amt = Number(document.getElementById("mWdAmt").value);
+      const chan = document.getElementById("mWdChan").value;
+      if (!amt || amt <= 0 || amt > walletUsdt) {
+        alert("Enter a valid withdrawal amount within your balance.");
+        return;
+      }
+      walletUsdt -= amt;
+      document.getElementById("mWdAmt").value = "";
+      syncMiningUI();
+      addMineLedger("WITHDRAW", `Sent via ${chan}`, `-$${amt.toFixed(2)}`, false);
+      addMineFeed(`Withdrew -$${amt.toFixed(2)} (${chan})`, "WITHDRAW", false);
+    }
+
+    function scrollToMineAbout() {
+      switchTab("tabMine");
+      setTimeout(() => {
+        document.getElementById("mineDescBox")?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    function switchTab(id) {
+      ["tabMine", "tabWallet", "tabUpgrades"].forEach(tab => {
+        document.getElementById(tab)?.classList.add("hidden");
+        const navBtn = document.getElementById("nav_" + tab);
+        if (navBtn) {
+          navBtn.className = "py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer";
+        }
+      });
+      document.getElementById(id)?.classList.remove("hidden");
+      const activeNav = document.getElementById("nav_" + id);
+      if (activeNav) {
+        activeNav.className = "py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-gradient-to-r from-purple-600 to-cyan-600 text-white cursor-pointer";
+      }
+    }
+
+    // Gentle auto energy regeneration every 2 seconds
+    setInterval(() => {
+      if (energy < maxEnergy) {
+        energy = Math.min(maxEnergy, energy + 2);
+        syncMiningUI();
+      }
+    }, 2000);
+
+    syncMiningUI();
+    renderOfferPlans();
+  </script>
+</body>
+</html>
